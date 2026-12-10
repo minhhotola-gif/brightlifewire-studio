@@ -1,0 +1,77 @@
+{
+    "site_url":  "https://brightlifewire.live",
+    "brand_name":  "BrightLife Wire",
+    "contact_email":  "contact@brightlifewire.live",
+    "reels_channels":  [
+                           {
+                               "code":  "tech-ai",
+                               "category":  "tech-ai",
+                               "name":  "Tech \u0026 AI Pulse",
+                               "page_id":  "REPLACE_PAGE_ID_TECH_AI",
+                               "format":  "reels",
+                               "voice":  "af_bella",
+                               "theme":  "tech_cyber",
+                               "angle":  "AI breakthroughs, developer tools, cybersecurity, and practical tech shifts"
+                           },
+                           {
+                               "code":  "money-economy",
+                               "category":  "money-economy",
+                               "name":  "Money \u0026 Economy Brief",
+                               "page_id":  "REPLACE_PAGE_ID_MONEY_ECONOMY",
+                               "format":  "reels",
+                               "voice":  "bm_george",
+                               "theme":  "dark_navy",
+                               "angle":  "Personal finance, Fed policy, inflation trends, and practical wealth moves"
+                           },
+                           {
+                               "code":  "health-wellness",
+                               "category":  "health-wellness",
+                               "name":  "Health \u0026 Longevity Daily",
+                               "page_id":  "REPLACE_PAGE_ID_HEALTH_WELLNESS",
+                               "format":  "reels",
+                               "voice":  "af_sarah",
+                               "theme":  "dark_navy",
+                               "angle":  "Evidence-based health research, nutrition, sleep, and everyday wellness"
+                           },
+                           {
+                               "code":  "home-energy-prep",
+                               "category":  "home-energy-prep",
+                               "name":  "Home Energy \u0026 Prep",
+                               "page_id":  "REPLACE_PAGE_ID_HOME_ENERGY_PREP",
+                               "format":  "reels",
+                               "voice":  "am_adam",
+                               "theme":  "tactical_dark",
+                               "angle":  "Home resilience, solar \u0026 battery storage, grid readiness, and utility savings"
+                           },
+                           {
+                               "code":  "us-daily",
+                               "category":  "us-daily",
+                               "name":  "US Daily Dispatch",
+                               "page_id":  "REPLACE_PAGE_ID_US_DAILY",
+                               "format":  "reels",
+                               "voice":  "bf_emma",
+                               "theme":  "grid_amber",
+                               "angle":  "Top US daily headlines, policy impacts, and fast evening briefings"
+                           }
+                       ],
+    "photo_dispatch_channel":  {
+                                   "code":  "us-photo-dispatch",
+                                   "name":  "US Photo Dispatch",
+                                   "page_id":  "REPLACE_PHOTO_PAGE_ID",
+                                   "format":  "photo",
+                                   "warmup_days":  7,
+                                   "created_at":  "YYYY-MM-DD",
+                                   "website":  "https://brightlifewire.live",
+                                   "email":  "contact@brightlifewire.live"
+                               },
+    "pinterest":  {
+                      "enabled":  false,
+                      "board_id":  "REPLACE_BOARD_ID",
+                      "daily_pins":  4,
+                      "max_description_chars":  480
+                  },
+    "bluesky":  {
+                    "enabled":  false,
+                    "daily_posts":  6
+                }
+}

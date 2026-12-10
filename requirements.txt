@@ -1,0 +1,8 @@
+requests>=2.31.0
+google-genai>=1.0.0
+Pillow>=10.2.0
+kokoro-onnx>=0.4.0
+moviepy>=1.0.3
+atproto>=0.0.55
+google-analytics-data>=0.18.0
+python-dotenv>=1.0.1

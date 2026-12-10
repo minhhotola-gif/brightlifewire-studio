@@ -1,0 +1,13 @@
+{
+  "status": "not_initialized",
+  "checked_at": null,
+  "ga4": {
+    "status": "not_configured"
+  },
+  "goatcounter": {
+    "status": "not_configured"
+  },
+  "seo": {
+    "status": "not_configured"
+  }
+}
