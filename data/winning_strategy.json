@@ -1,1 +1,67 @@
-{}
+{
+  "updated_at": "2026-12-11T19:56:09.222251+00:00",
+  "status": "ok",
+  "top3_channels": [
+    {
+      "channel_code": "tech-ai",
+      "name": "Tech & AI Pulse",
+      "score": 0.0,
+      "retention_score": 0.0,
+      "engagement_rate": 0.0,
+      "posts_tracked": 0,
+      "layout": "tech_cyber",
+      "voice": "af_bella"
+    },
+    {
+      "channel_code": "money-economy",
+      "name": "Money & Economy Brief",
+      "score": 0.0,
+      "retention_score": 0.0,
+      "engagement_rate": 0.0,
+      "posts_tracked": 0,
+      "layout": "dark_navy",
+      "voice": "bm_george"
+    },
+    {
+      "channel_code": "health-wellness",
+      "name": "Health & Longevity Daily",
+      "score": 0.0,
+      "retention_score": 0.0,
+      "engagement_rate": 0.0,
+      "posts_tracked": 0,
+      "layout": "dark_navy",
+      "voice": "af_sarah"
+    }
+  ],
+  "winning_layouts": [
+    "tech_cyber",
+    "dark_navy"
+  ],
+  "per_channel_best": {
+    "tech-ai": {
+      "layout": "tech_cyber",
+      "voice": "af_bella",
+      "score": 0.0
+    },
+    "money-economy": {
+      "layout": "dark_navy",
+      "voice": "bm_george",
+      "score": 0.0
+    },
+    "health-wellness": {
+      "layout": "dark_navy",
+      "voice": "af_sarah",
+      "score": 0.0
+    },
+    "home-energy-prep": {
+      "layout": "tactical_dark",
+      "voice": "am_adam",
+      "score": 0.0
+    },
+    "us-daily": {
+      "layout": "grid_amber",
+      "voice": "bf_emma",
+      "score": 0.0
+    }
+  }
+}
