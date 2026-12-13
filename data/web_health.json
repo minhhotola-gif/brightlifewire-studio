@@ -1,13 +1,70 @@
 {
-  "status": "not_initialized",
-  "checked_at": null,
-  "ga4": {
-    "status": "not_configured"
-  },
-  "goatcounter": {
-    "status": "not_configured"
+  "status": "ok",
+  "checked_at": "2026-12-13T17:27:24.913693+00:00",
+  "site_url": "https://brightlifewire.live",
+  "critical_failures": [],
+  "endpoints": {
+    "index.html": {
+      "url": "https://brightlifewire.live/index.html",
+      "ok": true,
+      "status_code": 200,
+      "ttfb_ms": 120.9,
+      "detail": null,
+      "max_image_preview_large": true
+    },
+    "sitemap.xml": {
+      "url": "https://brightlifewire.live/sitemap.xml",
+      "ok": true,
+      "status_code": 200,
+      "ttfb_ms": 92.0,
+      "detail": null,
+      "valid_xml": true
+    },
+    "news-sitemap.xml": {
+      "url": "https://brightlifewire.live/news-sitemap.xml",
+      "ok": true,
+      "status_code": 200,
+      "ttfb_ms": 250.8,
+      "detail": null,
+      "valid_xml": true
+    },
+    "feed.xml": {
+      "url": "https://brightlifewire.live/feed.xml",
+      "ok": true,
+      "status_code": 200,
+      "ttfb_ms": 86.0,
+      "detail": null,
+      "valid_xml": true
+    },
+    "robots.txt": {
+      "url": "https://brightlifewire.live/robots.txt",
+      "ok": true,
+      "status_code": 200,
+      "ttfb_ms": 85.5,
+      "detail": null,
+      "disallow_dashboard": true
+    },
+    "data/news.json": {
+      "url": "https://brightlifewire.live/data/news.json",
+      "ok": true,
+      "status_code": 200,
+      "ttfb_ms": 78.3,
+      "detail": null,
+      "valid_json": true,
+      "article_count": 15
+    }
   },
   "seo": {
-    "status": "not_configured"
+    "status": "ok",
+    "max_image_preview_large": true,
+    "ttfb_ms": 120.9
+  },
+  "ga4": {
+    "status": "not_initialized",
+    "error_detail": null
+  },
+  "goatcounter": {
+    "status": "not_configured",
+    "error_detail": "GOATCOUNTER_SITE or GOATCOUNTER_TOKEN unset"
   }
 }
