@@ -114,6 +114,8 @@ def fetch_news_feed(site_url: str | None = None, limit: int = 50) -> list[dict[s
                 if item.get("image"):
                     normalized["image"] = resolve_absolute_url(base, str(item["image"]))
                 valid.append(normalized)
+        # Evergreen guides first: they are the pages that can rank and earn, news briefs cannot.
+        valid.sort(key=lambda a: a.get("article_type") != "evergreen_seo")
         return valid
     except Exception as exc:
         print(f"[studio_common] Warning: failed to fetch {feed_url}: {exc}")

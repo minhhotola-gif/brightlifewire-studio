@@ -1,5 +1,5 @@
 """
-update_web_health.py — Probe live site (index.html, sitemap.xml, news-sitemap.xml,
+update_web_health.py — Probe live site (index.html, sitemap.xml,
 feed.xml, robots.txt, data/news.json), measure TTFB, check max-image-preview:large,
 write raw status diagnostics to data/web_health.json, and send Telegram alert on
 critical failures.
@@ -30,7 +30,6 @@ CRITICAL_TTFB_MS = 3000.0
 ENDPOINTS = (
     "index.html",
     "sitemap.xml",
-    "news-sitemap.xml",
     "feed.xml",
     "robots.txt",
     "data/news.json",

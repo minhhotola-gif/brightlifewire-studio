@@ -1,6 +1,6 @@
 """
 gemini_client.py — REST client for Google Gemini with multi-key rotation.
-Guardrail #1: All JSON calls enforce thinkingConfig={"thinkingBudget": 0}
+Guardrail #1: All calls use the lowest thinking setting the model accepts
 and maxOutputTokens >= 1024 so thinking models never truncate JSON output.
 """
 
@@ -21,12 +21,21 @@ try:
 except Exception:
     pass
 
-DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+FALLBACK_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+MODELS = [m.strip() for m in (os.getenv("GEMINI_MODEL", "").strip() or FALLBACK_MODELS).split(",") if m.strip()]
+DEFAULT_MODEL = MODELS[0]
 GEMINI_ENDPOINT_TEMPLATE = (
     "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 )
 MIN_JSON_OUTPUT_TOKENS = 1024
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+
+
+def _thinking_config(model: str) -> dict[str, Any]:
+    """Lowest thinking setting each model family accepts (Gemini 3+ rejects thinkingBudget=0)."""
+    if model.startswith("gemini-2."):
+        return {"thinkingBudget": 0}
+    return {"thinkingLevel": "minimal" if "lite" in model else "low"}
 
 
 class GeminiClientError(RuntimeError):
@@ -105,40 +114,46 @@ def _request_generate_content(
             "No Gemini API keys configured (expected GEMINI_API_KEYS, GEMINI_API_KEY_4, or GEMINI_API_KEY_5)."
         )
 
-    target_model = (model or DEFAULT_MODEL).strip()
-    url = GEMINI_ENDPOINT_TEMPLATE.format(model=target_model)
-
-    body: dict[str, Any] = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": generation_config or {},
-    }
-    if system_instruction:
-        body["systemInstruction"] = {"parts": [{"text": system_instruction}]}
-
     last_error = ""
-    for idx, api_key in enumerate(keys):
-        try:
-            resp = requests.post(
-                url,
-                params={"key": api_key},
-                headers={"Content-Type": "application/json"},
-                json=body,
-                timeout=timeout,
-            )
+    for target_model in [model] if model else MODELS:
+        config = {**(generation_config or {}), "thinkingConfig": _thinking_config(target_model)}
+        body: dict[str, Any] = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": config,
+        }
+        if system_instruction:
+            body["systemInstruction"] = {"parts": [{"text": system_instruction}]}
+
+        idx = 0
+        while idx < len(keys):
+            try:
+                resp = requests.post(
+                    GEMINI_ENDPOINT_TEMPLATE.format(model=target_model),
+                    # Header, not query string: request errors print the URL into public Actions logs.
+                    headers={"Content-Type": "application/json", "x-goog-api-key": keys[idx]},
+                    json=body,
+                    timeout=timeout,
+                )
+            except requests.RequestException as exc:
+                last_error = f"{target_model}: {type(exc).__name__}"
+                idx += 1
+                time.sleep(min(1.5 * idx, 5.0))
+                continue
+
             if resp.status_code == 200:
                 return resp.json()
 
-            last_error = f"HTTP {resp.status_code}: {resp.text[:300]}"
-            if resp.status_code in RETRYABLE_STATUS_CODES:
-                time.sleep(min(2.0 * (idx + 1), 6.0))
+            last_error = f"{target_model}: HTTP {resp.status_code} {resp.text[:300]}"
+            print(f"[gemini_client] {last_error}")
+            if resp.status_code == 400 and "thinkingConfig" in config:
+                # Thinking options change between model versions; retry once without them.
+                del config["thinkingConfig"]
                 continue
-            # Non-retryable client error (e.g. bad payload), fail immediately unless key-specific
-            if resp.status_code in {401, 403}:
+            if resp.status_code in RETRYABLE_STATUS_CODES or resp.status_code in (400, 401, 403):
+                idx += 1
+                time.sleep(min(2.0 * idx, 6.0))
                 continue
-            raise GeminiClientError(last_error)
-        except requests.RequestException as exc:
-            last_error = str(exc)
-            time.sleep(min(1.5 * (idx + 1), 5.0))
+            break  # e.g. 404: this model is gone, move on to the next one
 
     raise GeminiClientError(f"All {len(keys)} Gemini API key(s) failed. Last error: {last_error}")
 
@@ -151,11 +166,10 @@ def generate_text(
     temperature: float = 0.7,
     max_output_tokens: int = 1024,
 ) -> str:
-    """Generate plain text from Gemini with thinkingBudget=0 for fast deterministic output."""
+    """Generate plain text from Gemini with minimal thinking for fast deterministic output."""
     gen_config = {
         "temperature": temperature,
         "maxOutputTokens": max(256, int(max_output_tokens)),
-        "thinkingConfig": {"thinkingBudget": 0},
     }
     payload = _request_generate_content(
         prompt,
@@ -176,13 +190,12 @@ def generate_json(
 ) -> dict[str, Any] | list[Any]:
     """
     Generate structured JSON from Gemini.
-    Enforces Guardrail #1: thinkingConfig={"thinkingBudget": 0} and maxOutputTokens >= 1024.
+    Enforces Guardrail #1: minimal thinking and maxOutputTokens >= 1024.
     """
     gen_config = {
         "temperature": temperature,
         "maxOutputTokens": max(MIN_JSON_OUTPUT_TOKENS, int(max_output_tokens)),
         "responseMimeType": "application/json",
-        "thinkingConfig": {"thinkingBudget": 0},
     }
     payload = _request_generate_content(
         prompt,
